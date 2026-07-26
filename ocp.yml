@@ -1,0 +1,14 @@
+---
+- hosts: jumphost2.example.local
+  gather_facts: no
+  vars:
+    ansible_user: "{{user}}"
+    ansible_ssh_pass: "{{pass}}"
+
+  tasks:
+
+    - include_role:
+        name: corp  
+    
+    - include_role:
+        name: prod
